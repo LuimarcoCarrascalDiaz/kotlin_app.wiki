@@ -4,8 +4,6 @@ Welcome to the kotlin_app wiki!
 
 ## Subtítulo
 
-- Item 1
-- Item 2
 
 [Enlace a otra página](NombreDeLaOtraPagina)
 
