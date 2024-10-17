@@ -5,5 +5,5 @@ Welcome to the kotlin_app wiki!
 ## Subtítulo
 
 
-[Enlace a otra página](NombreDeLaOtraPagina)
+[Sprint 3](NombreDeLaOtraPagina)
 
