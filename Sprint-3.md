@@ -83,4 +83,4 @@ Caching is applied to cart items, user preferences, and location-based data (add
 ---
 
 **Deliverables Message**:  
-We, <GroupX> on the platform <platformY>, have sent an APK named <apkName>.
+We Group 16 on the platform kotlin, have sent an APK named apk.zip to see it go to main branch 
