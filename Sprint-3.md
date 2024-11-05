@@ -79,15 +79,16 @@ Connectivity strategies ensure a reliable user experience under various connecti
 
 ### d. Local Storage Strategy
 
-Local storage, achieved primarily through **SQLite** and **Room**, enables offline functionality. Cart items, preferences, and settings are stored locally and synchronized automatically when reconnected. This resilient setup enables users to interact with the app continuously, regardless of network conditions.
+Our **Local Storage Strategy** is implemented primarily through **SQLite** and the **Room** persistence library, providing a robust solution for offline functionality. This setup enables the storage of cart items, user preferences, and specific settings locally on the device. By utilizing Room, data is organized, easily retrievable, and kept in sync with the app’s structure. When connectivity is restored after an interruption, these locally-stored items are automatically synchronized with the server. This two-way sync between local and remote databases allows for uninterrupted usage, empowering users to add items to their cart, adjust settings, and update preferences even in offline mode. This approach significantly enhances the app's resilience and enables consistent, uninterrupted user engagement across all connectivity scenarios.
 
 ### e. Multi-threading Strategy
 
-Using **Kotlin Coroutines**, the app manages resource-intensive tasks in the background, such as data fetching, syncing, and caching, without interrupting the main UI thread. This strategy ensures the app remains responsive, smooth, and efficient under heavy workloads.
+The **Multi-threading Strategy** leverages **Kotlin Coroutines** to manage data-intensive operations, including data fetching, syncing, and caching tasks, seamlessly in the background. This strategy enables concurrent operations without blocking the main UI thread, which ensures that the app remains responsive to user actions. Coroutines are optimized to handle suspending functions, making them ideal for tasks such as network requests and database operations, which can be time-consuming. By offloading these tasks to coroutines, the app can efficiently perform real-time updates and data syncing in the background. This approach reduces perceived wait times for users, thereby improving app responsiveness, especially during high-demand operations like image caching and background data refreshes.
 
 ### f. Caching Strategy
 
-Caching is applied across multiple features, including cart items, preferences, and address data. By using **in-memory caching** and **Coil** for image loading, the app reduces network requests, providing a responsive user experience even in low-connectivity situations. Cached images are stored locally, allowing users to view content offline, thus improving load times and reliability.
+Our **Caching Strategy** is designed to improve performance and accessibility, primarily using **in-memory caching** and **Coil** for image loading and storage. Key features, such as cart items, user preferences, and address data, are stored in memory, enabling fast retrieval without frequent network calls. Coil manages image caching, allowing users to access visual content offline, which significantly improves loading times and optimizes bandwidth usage. Cached data is regularly refreshed when a stable connection is available, maintaining up-to-date information while reducing the load on the server. This approach ensures that the app performs efficiently in low-connectivity scenarios, enhancing user experience by preloading frequently accessed data and supporting offline accessibility seamlessly.
+
 
 ---
 
