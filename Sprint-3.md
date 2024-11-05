@@ -94,3 +94,6 @@ Our **Caching Strategy** is designed to improve performance and accessibility, p
 
 **Deliverables Message**:  
 We Group 16 on the Kotlin platform have sent an APK named `apk.zip`. To access it, please visit the main branch.
+
+## Ethics Component 
+LINK: https://youtu.be/XRIumYfp7FM
