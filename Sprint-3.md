@@ -1,75 +1,82 @@
-# Sprint 3 – Deliverable Overview
+# Sprint 3 – Detailed Deliverable Overview
 
-In this sprint, the focus is on enhancing **Business Questions (BQs)**, implementing **eventual connectivity strategies**, and reinforcing the app's performance and resilience. Key objectives include **concurrency**, **caching**, and **local storage** strategies to ensure the app remains robust across connectivity scenarios.
+In this sprint, the primary goal is to build upon the core functionalities introduced in previous sprints by adding advanced **Business Questions (BQs)** and ensuring robust **connectivity strategies**. This effort includes a refined approach to **threading/concurrency**, **caching**, **local storage**, and **connectivity management** for both offline and online use cases. The implementation aims to make the app highly responsive, resilient to network fluctuations, and ready to provide a smooth user experience even when offline or dealing with weak network connections.
 
 ## Objectives
 
-1. **Complete Pending Features from Sprint 2**  
-   Prioritize any pending feature from Sprint 2 to ensure a smooth progression into Sprint 3.
+1. **Complete Remaining Features from Sprint 2**  
+   First, I will complete any features that remain from Sprint 2, including key functionalities in the app and dashboard. This ensures the app is ready for the new features that are part of Sprint 3’s goals.
 
-2. **Design and Implement Eventual Connectivity Strategies**  
-   Develop solutions to manage **eventual connectivity scenarios**, providing a seamless user experience when connectivity is intermittent, absent, or restored.
+2. **Designing and Implementing Eventual Connectivity Strategies**  
+   Developing eventual connectivity strategies is essential in this sprint. The app should gracefully manage various connectivity scenarios, offering offline access to crucial functions and performing necessary synchronizations as soon as a network connection is available.
 
 ## Eventual Connectivity Scenarios
 
-1. **Offline Mode for Food Reservation**
-   - **Scenario**: A user browses available food deals but loses connection while adding items to the cart.
-   - **App Behavior**: The app saves the cart locally to ensure the items remain available. When reconnecting, the cart syncs with the server to reflect recent changes.
+### 1. Offline Mode for Cart and Food Reservation
+   - **Scenario**: Users browsing available food deals may experience a sudden loss of connection while adding items to their cart.
+   - **App Behavior**: When offline, the app saves these cart changes locally, using Room for offline storage. Once connectivity is restored, the cart seamlessly syncs with the server, reflecting any changes made offline.
 
-2. **Delayed Sync for User Preferences**
-   - **Scenario**: A user updates their preferences (e.g., dietary restrictions) while offline.
-   - **App Behavior**: Preferences are saved locally and automatically synchronized with the server once connectivity is restored, ensuring the latest data is available in subsequent sessions.
+### 2. Delayed Sync for User Preferences and Settings
+   - **Scenario**: Users updating their preferences, like dietary restrictions or specific settings, may do so offline or in low-connectivity environments.
+   - **App Behavior**: These preferences are cached locally until the app detects a stable internet connection. Once online, the app automatically syncs these updates with the server, so users’ preferences are reflected across devices and future sessions.
 
-3. **Interrupted Payment Handling**
-   - **Scenario**: A user initiates a payment and loses connection mid-process.
-   - **App Behavior**: The app pauses the payment, notifies the user, and offers them the option to resume or retry payment when online.
+### 3. Handling Interrupted Payment Transactions
+   - **Scenario**: Users might initiate payments and lose connectivity in the middle of the transaction process.
+   - **App Behavior**: If the payment is interrupted, the app pauses the process and notifies the user of the issue. Once connectivity is reestablished, the user can retry or continue the transaction. This strategy avoids duplicate charges and ensures the user experience is consistent and intuitive.
 
 ## Design Choices for Eventual Connectivity
 
-- **Local Storage & Caching**: Using **SQLite** for offline storage, the app retains essential functions (e.g., cart updates) while offline. Local data syncs with the server once a stable connection is available.
-- **Concurrency Management**: We use **Kotlin Coroutines** to handle background tasks (data syncing, cache updates), maintaining UI responsiveness while managing essential processes in the background.
-- **Push Notifications**: Firebase notifications prompt users to complete pending actions (e.g., payments, reservations) upon connectivity restoration, enhancing flow and engagement.
+In this sprint, strategic design choices were made to accommodate the above scenarios, ensuring reliable user experience in offline, online, and limited-connectivity conditions.
+
+- **Local Storage & Caching**: Local storage is primarily implemented using **SQLite** and the **Room** library, which provides a robust offline storage solution. Data critical to user experience, like cart items, user preferences, and selected settings, are stored locally and automatically synced with the server when the connection becomes stable. This approach allows the app to retain full functionality offline, significantly enhancing user experience in variable connectivity situations.
+
+- **Concurrency with Coroutines**: The app employs **Kotlin Coroutines** for managing background processes, such as data syncing, data caching, and other resource-intensive tasks. Using coroutines enables efficient, non-blocking operations, ensuring that the main UI thread remains responsive to user actions even as data syncs in the background.
+
+- **Push Notifications for Connectivity-Based Actions**: Using Firebase, the app sends push notifications to alert users about critical updates, such as the need to complete pending actions (e.g., incomplete payments, unsaved reservations) when connectivity is restored. This strategy maintains user engagement and supports a smooth workflow even after connection disruptions.
 
 # Sprint 3 – Functionalities and Design Details
 
-Throughout this sprint, we implemented several key features and strategies to ensure efficient app functionality across online and offline environments.
+During Sprint 3, the project evolved significantly with a range of feature implementations and strategic design decisions. These developments ensure robust functionality across connectivity states, making the app ready for real-world user scenarios.
 
-## a. Delivered Functionalities
+### a. Delivered Functionalities
 
-- User Authentication (Google and Email Sign-In)
-- Address Management with GPS and Google Maps API
-- Splash Screen with Loading Time Calculation
-- Cart Item Management (Add/Delete Items)
-- Scrollable Order History Screen
-- Eventual Connectivity for Cart and Preferences Syncing
-- Offline Payment Handling Strategy
+- **User Authentication**: Added Google and Email Sign-In options.
+- **Address Management**: Integrated with Google Maps API for easy address selection.
+- **Optimized Splash Screen**: Tracks loading time for analytics and performance testing.
+- **Cart Functionality**: Allows adding, viewing, and removing items.
+- **Scrollable Order History**: Displays past orders and relevant order details.
+- **Eventual Connectivity for Key Actions**: Cart and preference sync when offline or online.
+- **Enhanced Payment Management**: Handles interrupted payments effectively.
 
-## b. Business Questions (BQs)
+### b. Business Questions (BQs)
 
-- What is the average app loading time?
-- Are there nearby food deals that match the user's preferences?
-- Is the user currently far from their saved address?
+The following **Business Questions (BQs)** are assessed to support data-driven insights:
 
-## c. Eventual Connectivity Strategy
+- **App Load Time**: What is the app's average loading time?  
+- **Nearby Deals**: Are there food deals near the user's location that align with their preferences?  
+- **Location-Based Engagement**: How far is the user from their saved address?  
 
-1. **Offline Mode for Reservations**: Using SQLite, cart items are cached locally, allowing the user to continue adding items while offline. Upon reconnection, the app syncs these items with the server.
-2. **Deferred Syncing of Preferences**: User preferences are saved locally and synced with the server upon reconnection.
+### c. Eventual Connectivity Strategy
 
-## d. Local Storage Strategy
+The connectivity strategies implemented in Sprint 3 ensure a smooth user experience across different connectivity levels. These strategies support the following:
 
-The app uses **SQLite** to store cart items and user preferences, enabling core functionality offline. This data syncs automatically with the server when back online.
+1. **Offline Cart and Reservations**: By caching cart data in SQLite, the app allows users to make changes without requiring an immediate network connection. When reconnected, these updates sync to the server, reflecting all changes made offline.
+   
+2. **Automatic Background Sync for Preferences**: User preferences are stored locally when the connection is poor and later synchronized with the server once connectivity is detected, ensuring seamless data consistency.
 
-## e. Multi-threading Strategy
+### d. Local Storage Strategy
 
-Multi-threading is handled using **Kotlin Coroutines**, allowing the app to manage background tasks (e.g., data syncing) without blocking the main UI thread, enhancing user experience.
+Local storage plays a significant role in the app’s resilience, particularly with SQLite. Core features, including cart items and user preferences, rely on local storage, allowing users to interact with the app seamlessly in offline mode. These data sync with the server whenever a stable connection is available.
 
-## f. Caching Strategy
+### e. Multi-threading Strategy
 
-Caching is implemented for cart items, user preferences, and address data. **In-memory caching** helps reduce the frequency of network requests, especially beneficial in low-connectivity scenarios.
+Using **Kotlin Coroutines**, the app manages complex operations in the background without impacting the main UI thread. This approach ensures the app remains responsive during data-intensive processes, such as data caching, syncing, and fetching large datasets from the server.
+
+### f. Caching Strategy
+
+Caching is applied to cart items, user preferences, and location-based data (addresses). By leveraging **in-memory caching**, the app reduces the frequency of network requests, particularly beneficial for users with inconsistent connectivity. This method minimizes data retrieval times, enhancing the user experience by preloading frequently accessed data.
 
 ---
 
 **Deliverables Message**:  
 We, <GroupX> on the platform <platformY>, have sent an APK named <apkName>.
-
-
