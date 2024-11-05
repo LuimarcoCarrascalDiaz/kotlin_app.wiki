@@ -1,4 +1,8 @@
 # Sprint 3 – Detailed Deliverable Overview
+[Max 15 points] Design solutions with eventual connectivity strategies and argue 
+your choices. You must describe which eventual connectivity scenarios are you 
+going to manage. Moreover, you should describe your eventual connectivity 
+scenarios and show how the app behaves on them (This is evaluated in the Wiki) 
 
 In this sprint, the primary goal is to build upon the core functionalities introduced in previous sprints by adding advanced **Business Questions (BQs)** and ensuring robust **connectivity strategies**. This effort includes a refined approach to **threading/concurrency**, **caching**, **local storage**, and **connectivity management** for both offline and online use cases. The implementation aims to make the app highly responsive, resilient to network fluctuations, and ready to provide a smooth user experience even when offline or dealing with weak network connections.
 
@@ -74,7 +78,7 @@ Using **Kotlin Coroutines**, the app manages complex operations in the backgroun
 
 ### f. Caching Strategy
 
-Caching is applied to cart items, user preferences, and location-based data (addresses). By leveraging **in-memory caching**, the app reduces the frequency of network requests, particularly beneficial for users with inconsistent connectivity. This method minimizes data retrieval times, enhancing the user experience by preloading frequently accessed data.
+Caching is applied to cart items, user preferences, and location-based data (addresses). By leveraging **in-memory caching**, the app reduces the frequency of network requests, particularly beneficial for users with inconsistent connectivity. This method minimizes data retrieval times, enhancing the user experience by preloading frequently accessed data.  Implemented using **Coil** for loading and caching images efficiently. Images are stored locally, allowing users to view images offline without needing to reload from the network.
 
 ---
 
