@@ -97,4 +97,19 @@ class MenuItemAdapter : ListAdapter<MenuItem, MenuItemViewHolder>(DIFF_CALLBACK)
         holder.bind(getItem(position))
     }
 }
+#### **b. Image Loading Optimization Using Coil**  
+To address excessive bitmap allocation, we implemented **Coil** for efficient image loading with caching support and crossfade animations for smoother UI transitions.  
+
+```kotlin
+@Composable
+fun MenuItemImage(url: String) {
+    Image(
+        painter = rememberImagePainter(data = url) {
+            crossfade(true)
+            placeholder(R.drawable.placeholder_image)
+        },
+        contentDescription = "Menu Item",
+        modifier = Modifier.size(100.dp)
+    )
+}
 
