@@ -186,6 +186,18 @@ Secondary threads, including `InteractionJankMonitor-Worker`, `SurfaceSyncGroupT
 
 This analysis is crucial for identifying where the application spends most of its CPU cycles and for optimizing the main thread's workload. By examining the methods consuming the most resources, developers can target high-impact optimizations, such as refining message handling or improving the efficiency of event loops.
 
+![image](https://github.com/user-attachments/assets/486fa199-1fca-48ff-8b84-5e5682ac900c)
+### Figure 4: CPU Usage Summary of RenderThread Analysis
+
+This figure provides a detailed summary of the CPU usage analysis for the **RenderThread**, focusing on its time range, duration, and the longest running events. The **Time Range** indicates the analyzed segment from 0:00.000 to 0:06.621, with a total duration of 6.62 seconds. The analysis is specific to thread ID 28, which represents the **RenderThread**, a critical component responsible for rendering the application UI.
+
+The summary table at the bottom lists the top ten longest-running events, categorized by their **start time**, **name**, and their respective durations in terms of wall time and CPU time. Notably, the `invokeDataAvailable` method leads with a wall duration of 2.02 ms and a CPU self-time of 1.18 ms. Other significant methods such as `notifyDataAvailable`, `post`, and `sendMessageAtTime` exhibit durations of approximately 1.59 ms, contributing to the overall rendering process.
+
+The wall self-time for most methods is minimal or zero, which indicates that these methods largely delegate work to other operations or threads. The data also highlights the efficiency of the **RenderThread**, where methods like `invokeDataAvailable` are executed quickly, minimizing delays in UI rendering.
+
+This summary is instrumental in identifying bottlenecks in the rendering pipeline. By analyzing the longest running events, developers can focus on optimizing the rendering process to improve the UI's responsiveness and reduce delays caused by heavy computation or message handling within the **RenderThread**.
+
+
 
 
 - **After Optimization**:  
