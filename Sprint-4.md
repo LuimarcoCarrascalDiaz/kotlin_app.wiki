@@ -162,6 +162,17 @@ The figure illustrates the CPU usage analysis of an application using the Androi
 The left-hand side of the figure displays a list of threads, including the main thread (responsible for UI updates) and background threads. Each thread is represented by a color-coded timeline that reveals its state, such as active execution (yellow), idle or sleeping (green), or waiting (pink or red). The main thread is particularly crucial, as excessive CPU usage on this thread may lead to application responsiveness issues.
 
 The right-hand side features the Flame Chart analysis, which visualizes the method call hierarchy and the duration of each call. The width of each block corresponds to the time spent in that method, making it easy to identify performance bottlenecks. This detailed call stack allows developers to analyze which methods or operations are consuming the most CPU time, providing actionable insights for optimization. Overall, this figure represents a comprehensive overview of CPU activity, facilitating performance tuning and ensuring a smoother user experience.
+![image](https://github.com/user-attachments/assets/568be99b-8302-47d2-b6df-2599ffadddbc)
+### Figure 2: Top-Down CPU Profiling Analysis of Application Threads
+
+The figure represents the **Top-Down CPU Profiling Analysis** of an application, focusing on the breakdown of CPU usage across various threads and method calls. This view highlights the hierarchical structure of method invocations, detailing the total time spent in each method, the self-time (time spent executing the method itself), and the time taken by its child methods.
+
+At the top of the analysis, the **RenderThread** is shown as a significant contributor to CPU activity, consuming approximately 49.51% of the total CPU time during the profiling session. Within the `RenderThread`, key methods such as `invokeDataAvailable` and `notifyDataAvailable` demonstrate their relative contributions to the overall execution time. The hierarchical breakdown of method calls provides insights into how execution flows between parent and child methods. For example, the `sendMessageAtTime` method within `android.os.Handler` is a nested call that incurs a self-time of 1.587 μs while its child methods, such as `enqueueMessage` and `nativeWake`, account for additional CPU usage.
+
+On the lower half of the analysis, other threads such as **ReferenceQueueDaemon**, **OkHttp ConnectionPool**, and **InteractionJankMonitor-Worker** are profiled, showing their minimal contributions to the overall CPU activity. These threads typically handle background or low-priority tasks, reflecting their lower time consumption compared to the primary `RenderThread`.
+
+This view is valuable for identifying the performance bottlenecks in the application. It enables developers to pinpoint methods or threads that consume excessive CPU resources and optimize them for better application responsiveness. By focusing on the high-percentage contributors, such as the `RenderThread`, improvements can be made to rendering operations, which are critical for the user interface's smoothness.
+
 
 - **After Optimization**:  
   ![CPU Usage After](path/to/cpu_after_image.png)
