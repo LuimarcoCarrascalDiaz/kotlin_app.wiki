@@ -173,6 +173,20 @@ On the lower half of the analysis, other threads such as **ReferenceQueueDaemon*
 
 This view is valuable for identifying the performance bottlenecks in the application. It enables developers to pinpoint methods or threads that consume excessive CPU resources and optimize them for better application responsiveness. By focusing on the high-percentage contributors, such as the `RenderThread`, improvements can be made to rendering operations, which are critical for the user interface's smoothness.
 
+![image](https://github.com/user-attachments/assets/ba788040-7bd9-44cf-906e-fc152e55bb32)
+### Figure 3: Bottom-Up CPU Profiling Analysis of Application Threads
+
+This figure provides a **Bottom-Up CPU Profiling Analysis** of the application's threads, focusing on the most resource-intensive methods and their cumulative impact on overall CPU usage. Unlike the Top-Down analysis, this view prioritizes the most time-consuming leaf methods, presenting them at the top for easier identification of performance bottlenecks.
+
+The method `nativePollOnce` from `android.os.MessageQueue` dominates the CPU activity, accounting for 90.40% of the total execution time. This method is integral to message handling and is part of the main thread's event loop, responsible for processing UI updates and responding to user interactions. Its significant self-time of 5.891 milliseconds (89.81%) indicates that this method is actively processing rather than delegating work to child methods.
+
+The method `loopOnce` within `android.os.Looper` and its subsequent invocations, such as `main` in `android.app.ActivityThread`, are part of the system's message-polling mechanism. These methods collectively contribute to the remaining 10.59% of the total CPU time, with minimal delegation to other child methods. The hierarchical breakdown highlights the call stack leading up to the primary execution of `main`.
+
+Secondary threads, including `InteractionJankMonitor-Worker`, `SurfaceSyncGroupTimer`, and `InsetsAnimations`, show negligible contributions to the overall CPU usage, reflecting their specialized roles in managing animation updates or monitoring application responsiveness.
+
+This analysis is crucial for identifying where the application spends most of its CPU cycles and for optimizing the main thread's workload. By examining the methods consuming the most resources, developers can target high-impact optimizations, such as refining message handling or improving the efficiency of event loops.
+
+
 
 - **After Optimization**:  
   ![CPU Usage After](path/to/cpu_after_image.png)
