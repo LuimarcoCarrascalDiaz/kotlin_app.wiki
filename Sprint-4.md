@@ -154,7 +154,15 @@ After implementing the micro-optimizations, the app’s performance improved sig
 
 **CPU Usage Comparison**  
 - **Before Optimization**:  
-  ![CPU Usage Before](path/to/cpu_before_image.png)  
+  ![image](https://github.com/user-attachments/assets/b3711a19-fae5-4f35-8ce6-bb5992a94369) 
+### Figure 1: CPU Profiling Analysis of Application
+
+The figure illustrates the CPU usage analysis of an application using the Android Studio Profiler. At the top of the profiler, a timeline shows the CPU activity over a recorded period, indicating spikes and drops in usage. This timeline helps to identify the moments when the application consumes more processing power, often correlating with user interactions or significant lifecycle events. Below the timeline, the interaction and lifecycle panel provides a visual representation of user-driven events, such as button clicks, and activity lifecycle methods like `onCreate` or `onResume`. This panel helps pinpoint which parts of the application lifecycle coincide with increased CPU utilization. 
+
+The left-hand side of the figure displays a list of threads, including the main thread (responsible for UI updates) and background threads. Each thread is represented by a color-coded timeline that reveals its state, such as active execution (yellow), idle or sleeping (green), or waiting (pink or red). The main thread is particularly crucial, as excessive CPU usage on this thread may lead to application responsiveness issues.
+
+The right-hand side features the Flame Chart analysis, which visualizes the method call hierarchy and the duration of each call. The width of each block corresponds to the time spent in that method, making it easy to identify performance bottlenecks. This detailed call stack allows developers to analyze which methods or operations are consuming the most CPU time, providing actionable insights for optimization. Overall, this figure represents a comprehensive overview of CPU activity, facilitating performance tuning and ensuring a smoother user experience.
+
 - **After Optimization**:  
   ![CPU Usage After](path/to/cpu_after_image.png)
 
