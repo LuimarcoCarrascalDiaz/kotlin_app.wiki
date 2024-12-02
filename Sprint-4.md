@@ -197,7 +197,7 @@ The wall self-time for most methods is minimal or zero, which indicates that the
 
 This summary is instrumental in identifying bottlenecks in the rendering pipeline. By analyzing the longest running events, developers can focus on optimizing the rendering process to improve the UI's responsiveness and reduce delays caused by heavy computation or message handling within the **RenderThread**.
 
-![image](https://github.com/user-attachments/assets/020d74d6-a680-4382-adb6-25c52dc79be5)
+![image](https://github.com/user-attachments/assets/4dd43d7d-1d51-4c1c-a2e6-b474feff6ade)
 ### Figure 5: CPU Core Usage and Frequency Analysis in Android Profiler
 
 
