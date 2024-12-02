@@ -197,6 +197,12 @@ The wall self-time for most methods is minimal or zero, which indicates that the
 
 This summary is instrumental in identifying bottlenecks in the rendering pipeline. By analyzing the longest running events, developers can focus on optimizing the rendering process to improve the UI's responsiveness and reduce delays caused by heavy computation or message handling within the **RenderThread**.
 
+![image](https://github.com/user-attachments/assets/020d74d6-a680-4382-adb6-25c52dc79be5)
+### Figure 5: CPU Core Usage and Frequency Analysis in Android Profiler
+
+
+This image displays the CPU Core Usage and Frequency analysis from Android Studio's Profiler. The chart visualizes the activity across 8 CPU cores, showing real-time usage patterns and frequency variations in MHz for each core. Specific data points, such as CPU 2 operating at 902 MHz at 8.517 seconds, provide insights into workload distribution and processing power utilization. The graph is a useful diagnostic tool to analyze app performance, optimize resource utilization, and identify potential bottlenecks in multi-threaded operations.
+
 
 
 
@@ -213,17 +219,7 @@ This image shows the Heap Dump analysis from Android Studio's Profiler. It highl
 - **After Optimization**:  
   ![Memory Usage After](path/to/memory_after_image.png)
 
-**Frame Time Comparison**  
-- **Before Optimization**:  
-  ![Frame Time Before](path/to/frame_time_before_image.png)  
-- **After Optimization**:  
-  ![Frame Time After](path/to/frame_time_after_image.png)
 
-**Network Latency Comparison**  
-- **Before Optimization**:  
-  ![Network Latency Before](path/to/network_latency_before_image.png)  
-- **After Optimization**:  
-  ![Network Latency After](path/to/network_latency_after_image.png)
 
 ---
 
