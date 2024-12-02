@@ -205,7 +205,11 @@ This summary is instrumental in identifying bottlenecks in the rendering pipelin
 
 **Memory Usage Comparison**  
 - **Before Optimization**:  
-  ![Memory Usage Before](path/to/memory_before_image.png)  
+  ![image](https://github.com/user-attachments/assets/ff38d1f4-0269-4fa0-909d-fa6d72d64038)
+### Figure 9: Heap Dump Analysis in Android Studio Profiler
+
+This image shows the Heap Dump analysis from Android Studio's Profiler. It highlights the memory allocations, native size, shallow size, and retained size for various classes in the app's heap. The total retained size is **1,616,205 bytes**, with significant contributions from classes like `EmojiCompat`, `JavaToKotlinClassMap`, and `FirebaseApp`. The analysis reveals a high allocation count (**77,516**) but no memory leaks detected, making it a useful snapshot for optimizing memory usage in the application.
+
 - **After Optimization**:  
   ![Memory Usage After](path/to/memory_after_image.png)
 
