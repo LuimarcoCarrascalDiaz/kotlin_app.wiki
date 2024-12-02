@@ -132,7 +132,7 @@ We implemented Room Database for caching menu data to reduce redundant network r
 ```kotlin 
 suspend fun fetchMenu(category: String): List<MenuItem> {
     return try {
-        val response = client.get("https://example.com/menu.json").body<List<MenuItem>>()
+        val response = client.get("https://raw.githubusercontent.com/Meta-Mobile-Developer-PC/Working-With-Data-API/main/littleLemonMenu.json").body<List<MenuItem>>()
         menuDao.insertAll(response)
         response
     } catch (e: Exception) {
