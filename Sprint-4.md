@@ -153,7 +153,7 @@ After implementing the micro-optimizations, the app’s performance improved sig
 #### **Profiling Tool Comparisons**
 
 **CPU Usage Comparison**  
-- **Before Optimization**:  
+ 
   ![image](https://github.com/user-attachments/assets/b3711a19-fae5-4f35-8ce6-bb5992a94369) 
 ### Figure 1: CPU Profiling Analysis of Application
 
@@ -206,18 +206,16 @@ This image displays the CPU Core Usage and Frequency analysis from Android Studi
 
 
 
-- **After Optimization**:  
-  ![CPU Usage After](path/to/cpu_after_image.png)
+
 
 **Memory Usage Comparison**  
-- **Before Optimization**:  
+
   ![image](https://github.com/user-attachments/assets/ff38d1f4-0269-4fa0-909d-fa6d72d64038)
-### Figure 9: Heap Dump Analysis in Android Studio Profiler
+### Figure 6: Heap Dump Analysis in Android Studio Profiler
 
 This image shows the Heap Dump analysis from Android Studio's Profiler. It highlights the memory allocations, native size, shallow size, and retained size for various classes in the app's heap. The total retained size is **1,616,205 bytes**, with significant contributions from classes like `EmojiCompat`, `JavaToKotlinClassMap`, and `FirebaseApp`. The analysis reveals a high allocation count (**77,516**) but no memory leaks detected, making it a useful snapshot for optimizing memory usage in the application.
 
-- **After Optimization**:  
-  ![Memory Usage After](path/to/memory_after_image.png)
+
 
 
 
