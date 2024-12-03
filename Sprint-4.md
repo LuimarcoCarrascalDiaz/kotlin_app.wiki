@@ -252,5 +252,7 @@ Incorporating **MotionLayout** for fluid transitions can enhance user experience
 ### **Conclusion**
 Through targeted micro-optimizations, the app now delivers a significantly enhanced user experience. These changes ensure that the app performs reliably under diverse conditions, supporting scalability and aligning with the project's performance goals.
 
+## Ethics Component 
+LINK: https://youtu.be/XRIumYfp7FM
 
 
