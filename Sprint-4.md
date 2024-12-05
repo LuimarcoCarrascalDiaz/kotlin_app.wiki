@@ -252,6 +252,13 @@ Incorporating **MotionLayout** for fluid transitions can enhance user experience
 ### **Conclusion**
 Through targeted micro-optimizations, the app now delivers a significantly enhanced user experience. These changes ensure that the app performs reliably under diverse conditions, supporting scalability and aligning with the project's performance goals.
 
+[Max 15 points] Implement X views in total (these views have to be different from 
+the ones implemented in Sprint 2). 
+a. If you are a group of X, you should implement X views in total; each of you 
+must implement one. 
+“In total means that views in platform a + b = X“ 
+For group 17 -> X = 2
+
 ## Ethics Component 
 LINK: https://youtu.be/XRIumYfp7FM
 
