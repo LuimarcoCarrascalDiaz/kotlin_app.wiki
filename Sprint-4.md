@@ -258,8 +258,24 @@ a. If you are a group of X, you should implement X views in total; each of you
 must implement one. 
 “In total means that views in platform a + b = X“ 
 For group 17 -> X = 2
+## Shopping Cart View
+![image](https://github.com/user-attachments/assets/fb50dda4-ff20-4e7d-9401-e2c5bc2fcf3f)
+
+
+The Shopping Cart View is a dynamic interface that displays a list of items the user has added for purchase. Each cart item is rendered as a row containing an image, title, price, and interactive controls. Users can increment or decrement the quantity of items through "+" and "-" buttons, which update the total cost dynamically. The trash icon allows users to remove items from the cart. The total price is calculated in real-time and displayed at the bottom of the screen. A "Proceed to Payment" button is integrated, which triggers navigation to the Payment Processing View. The layout uses Compose’s `LazyColumn` for scalable rendering of cart items and `Row` for alignment of interactive controls.
+
+---
+
+## Payment Processing View
+![image](https://github.com/user-attachments/assets/05e5a357-8394-4b42-9142-a76476f410f2)
+
+
+The Payment Processing View is designed to guide the user through completing their purchase by collecting payment details. It features an `Order Summary` section that calculates and displays the total item count, shipping costs, and the overall payable amount using dynamic state variables. The payment method selector is implemented using `RadioButton` components, allowing users to switch between options like Credit Card, PayPal, and Google Pay. If Credit Card is selected, additional input fields for the card number, expiration date, and CVV are displayed, leveraging `TextField` components with appropriate `KeyboardOptions` for user input validation. The "Confirm Payment" button is a `Button` component styled to match the application's design system, executing payment logic when tapped. The layout ensures responsiveness and clarity for an optimal checkout experience.
+
 
 ## Ethics Component 
 LINK: https://youtu.be/XRIumYfp7FM
+
+
 
 
